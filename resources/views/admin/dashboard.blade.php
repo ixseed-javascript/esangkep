@@ -5,8 +5,8 @@
             <p class="text-sm text-muted">Ringkasan aktivitas musyawarah, aspirasi krama, dan tindak lanjut keputusan Banjar.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-            <x-ui.button href="{{ route('admin.meetings.create') }}" variant="primary" size="sm">
-                + Buat Agenda Sangkep
+            <x-ui.button href="{{ route('admin.meetings.create') }}" variant="primary" size="sm" icon="plus">
+                Buat Agenda Sangkep
             </x-ui.button>
             <x-ui.button href="{{ route('admin.aspirations.index') }}" variant="secondary" size="sm">
                 Tinjau Aspirasi

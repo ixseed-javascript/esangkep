@@ -1,7 +1,7 @@
 <x-layouts.app title="Agenda Sangkep" breadcrumb="Pengurus Banjar / Agenda Sangkep">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <p class="text-sm text-muted">Kelola jadwal sangkep, susunan agenda pembahasan, dan notulensi hasil musyawarah.</p>
-        <x-ui.button href="{{ route('admin.meetings.create') }}">+ Buat Agenda Sangkep</x-ui.button>
+        <x-ui.button href="{{ route('admin.meetings.create') }}" icon="plus">Buat Agenda Sangkep</x-ui.button>
     </div>
 
     <x-ui.card :padding="false">

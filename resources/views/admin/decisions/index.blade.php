@@ -1,7 +1,7 @@
 <x-layouts.app title="Keputusan Bersama" breadcrumb="Pengurus Banjar / Keputusan Bersama">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <p class="text-sm text-muted">Dokumentasi keputusan kolektif hasil musyawarah Banjar beserta persentase tindak lanjutnya.</p>
-        <x-ui.button href="{{ route('admin.decisions.create') }}">+ Catat Keputusan Baru</x-ui.button>
+        <x-ui.button href="{{ route('admin.decisions.create') }}" icon="plus">Catat Keputusan Baru</x-ui.button>
     </div>
 
     <x-ui.card :padding="false">

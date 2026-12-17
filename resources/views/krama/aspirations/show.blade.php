@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ $aspiration->title }}" breadcrumb="Aspirasi Saya / Detail">
+<x-layouts.app :title="$aspiration->title" breadcrumb="Aspirasi Saya / Detail">
     <div class="max-w-3xl space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">

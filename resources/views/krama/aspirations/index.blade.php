@@ -1,7 +1,7 @@
 <x-layouts.app title="Aspirasi Saya" breadcrumb="Portal Krama / Aspirasi Saya">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <p class="text-sm text-muted">Pantau status pengajuan aspirasi dan tanggapan resmi dari Pengurus Banjar.</p>
-        <x-ui.button href="{{ route('krama.aspirations.create') }}">+ Ajukan Aspirasi Baru</x-ui.button>
+        <x-ui.button href="{{ route('krama.aspirations.create') }}" icon="plus">Ajukan Aspirasi Baru</x-ui.button>
     </div>
 
     <x-ui.card :padding="false">
@@ -25,7 +25,7 @@
 
         @if($aspirations->isEmpty())
             <x-ui.empty-state title="Belum ada aspirasi" description="Anda belum mengajukan aspirasi atau tidak ada yang cocok dengan filter.">
-                <x-ui.button href="{{ route('krama.aspirations.create') }}" size="sm">+ Ajukan Aspirasi</x-ui.button>
+                <x-ui.button href="{{ route('krama.aspirations.create') }}" size="sm" icon="plus">Ajukan Aspirasi</x-ui.button>
             </x-ui.empty-state>
         @else
             <x-ui.table>

@@ -38,6 +38,6 @@
     $text = $label ?? $defaultLabel;
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border {$classes}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center justify-center text-center px-3 py-1 rounded-full text-xs font-medium leading-tight border {$classes}"]) }}>
     {{ $text }}
 </span>

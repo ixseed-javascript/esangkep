@@ -1,7 +1,7 @@
-<x-layouts.app title="Kelola Agenda: {{ $meeting->title }}" breadcrumb="Agenda Sangkep / Kelola Agenda">
+<x-layouts.app :title="'Kelola Agenda: ' . $meeting->title" breadcrumb="Agenda Sangkep / Kelola Agenda">
     <div class="flex items-center justify-between">
         <p class="text-sm text-muted">Tambahkan, ubah, hapus, atau atur urutan agenda pembahasan Sangkep.</p>
-        <x-ui.button href="{{ route('admin.meetings.show', $meeting) }}" variant="secondary" size="sm">&larr; Kembali ke Detail Sangkep</x-ui.button>
+        <x-ui.button href="{{ route('admin.meetings.show', $meeting) }}" variant="secondary" size="sm" icon="arrow-left">Kembali ke Detail Sangkep</x-ui.button>
     </div>
 
     <div class="grid lg:grid-cols-3 gap-6">
@@ -32,14 +32,22 @@
                                             <form method="POST" action="{{ route('admin.meetings.agendas.reorder', [$meeting, $agenda]) }}">
                                                 @csrf
                                                 <input type="hidden" name="direction" value="up">
-                                                <button type="submit" class="px-2 py-1 rounded-lg border border-line bg-white text-xs hover:bg-sage" title="Naik">&uarr;</button>
+                                                <button type="submit" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-line bg-white text-ink hover:bg-sage" title="Naik" aria-label="Naik">
+                                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                                                    </svg>
+                                                </button>
                                             </form>
                                         @endif
                                         @if(!$loop->last)
                                             <form method="POST" action="{{ route('admin.meetings.agendas.reorder', [$meeting, $agenda]) }}">
                                                 @csrf
                                                 <input type="hidden" name="direction" value="down">
-                                                <button type="submit" class="px-2 py-1 rounded-lg border border-line bg-white text-xs hover:bg-sage" title="Turun">&darr;</button>
+                                                <button type="submit" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-line bg-white text-ink hover:bg-sage" title="Turun" aria-label="Turun">
+                                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                                    </svg>
+                                                </button>
                                             </form>
                                         @endif
                                         <button type="button" @click="editing = !editing" class="px-2.5 py-1 rounded-lg border border-line bg-white text-xs text-primary hover:bg-sage">Ubah</button>
@@ -81,7 +89,7 @@
                         @endforeach
                     </x-ui.select>
                     <x-ui.textarea label="Keterangan" name="description" rows="3" />
-                    <x-ui.button type="submit" class="w-full">+ Tambahkan ke Agenda</x-ui.button>
+                    <x-ui.button type="submit" class="w-full" icon="plus">Tambahkan ke Agenda</x-ui.button>
                 </form>
             </x-ui.card>
         </div>

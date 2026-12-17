@@ -28,7 +28,7 @@
             </div>
 
             <div class="relative z-10 my-10 lg:my-0 space-y-5 max-w-md">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/30 text-xs font-medium text-gold">
+                <div class="inline-flex items-center justify-center text-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/30 text-xs font-medium text-gold">
                     <span>Berlandaskan Nilai Pawongan &bull; Tri Hita Karana</span>
                 </div>
                 <h1 class="text-3xl sm:text-4xl font-bold leading-tight">
@@ -92,23 +92,6 @@
                         Masuk ke Sistem
                     </x-ui.button>
                 </form>
-
-                {{-- Demo Credentials Box --}}
-                <div class="rounded-xl bg-ivory border border-line p-4 space-y-2 text-xs">
-                    <div class="font-semibold text-ink">Akun Demo Pengembangan Lokal:</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-muted">
-                        <div class="bg-white rounded-lg p-2.5 border border-line">
-                            <div class="font-semibold text-forest">Pengurus (Admin)</div>
-                            <div class="mt-0.5">admin@esangkep.test</div>
-                            <div>Sandi: <code class="text-ink">password</code></div>
-                        </div>
-                        <div class="bg-white rounded-lg p-2.5 border border-line">
-                            <div class="font-semibold text-primary">Krama (Warga)</div>
-                            <div class="mt-0.5">krama@esangkep.test</div>
-                            <div>Sandi: <code class="text-ink">password</code></div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

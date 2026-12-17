@@ -1,7 +1,7 @@
 <x-layouts.app title="Data Krama" breadcrumb="Pengurus Banjar / Data Krama">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <p class="text-sm text-muted">Kelola akun Krama dan Pengurus Banjar yang memiliki akses ke platform E-Sangkep.</p>
-        <x-ui.button href="{{ route('admin.members.create') }}">+ Tambah Akun Krama</x-ui.button>
+        <x-ui.button href="{{ route('admin.members.create') }}" icon="plus">Tambah Akun Krama</x-ui.button>
     </div>
 
     <x-ui.card :padding="false">

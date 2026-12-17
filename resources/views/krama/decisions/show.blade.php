@@ -1,7 +1,7 @@
-<x-layouts.app title="{{ $decision->title }}" breadcrumb="Keputusan Bersama / Detail">
+<x-layouts.app :title="$decision->title" breadcrumb="Keputusan Bersama / Detail">
     <div class="flex items-center justify-between">
         <x-ui.badge :status="$decision->overall_status" />
-        <x-ui.button href="{{ route('krama.decisions.index') }}" variant="secondary" size="sm">&larr; Kembali</x-ui.button>
+        <x-ui.button href="{{ route('krama.decisions.index') }}" variant="secondary" size="sm" icon="arrow-left">Kembali</x-ui.button>
     </div>
 
     <div class="space-y-6">

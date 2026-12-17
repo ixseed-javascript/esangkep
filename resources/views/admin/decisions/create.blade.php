@@ -41,8 +41,11 @@
                             <h3 class="text-sm font-semibold text-ink">Rencana Tindak Lanjut Awal</h3>
                             <p class="text-xs text-muted">Tambahkan satu atau lebih langkah pelaksanaan keputusan ini.</p>
                         </div>
-                        <button type="button" @click="items.push({ title: '', assigned_to: '', due_date: '' })" class="text-xs font-medium text-primary hover:underline">
-                            + Tambah Langkah
+                        <button type="button" @click="items.push({ title: '', assigned_to: '', due_date: '' })" class="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline leading-none cursor-pointer">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                            </svg>
+                            <span>Tambah Langkah</span>
                         </button>
                     </div>
 

@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ $meeting->title }}" breadcrumb="Agenda Sangkep / Detail">
+<x-layouts.app :title="$meeting->title" breadcrumb="Agenda Sangkep / Detail">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
             <x-ui.badge :status="$meeting->status" />
@@ -7,7 +7,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <x-ui.button href="{{ route('admin.meetings.agendas', $meeting) }}" variant="secondary" size="sm">Kelola Agenda</x-ui.button>
-            <x-ui.button href="{{ route('admin.decisions.create', ['meeting_id' => $meeting->id]) }}" variant="primary" size="sm">+ Catat Keputusan</x-ui.button>
+            <x-ui.button href="{{ route('admin.decisions.create', ['meeting_id' => $meeting->id]) }}" variant="primary" size="sm" icon="plus">Catat Keputusan</x-ui.button>
             <x-ui.button href="{{ route('admin.meetings.edit', $meeting) }}" variant="secondary" size="sm">Ubah Jadwal</x-ui.button>
             <form method="POST" action="{{ route('admin.meetings.destroy', $meeting) }}" onsubmit="return confirm('Hapus jadwal Sangkep ini?');">
                 @csrf

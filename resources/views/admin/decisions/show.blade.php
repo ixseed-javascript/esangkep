@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ $decision->title }}" breadcrumb="Keputusan Bersama / Detail">
+<x-layouts.app :title="$decision->title" breadcrumb="Keputusan Bersama / Detail">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
             <x-ui.badge :status="$decision->visibility" />
@@ -85,7 +85,7 @@
                         <x-ui.input label="Tanggal Mulai" name="start_date" type="date" value="{{ date('Y-m-d') }}" />
                         <x-ui.input label="Batas Waktu" name="due_date" type="date" />
                     </div>
-                    <x-ui.button type="submit" class="w-full">+ Tambah Tindak Lanjut</x-ui.button>
+                    <x-ui.button type="submit" class="w-full" icon="plus">Tambah Tindak Lanjut</x-ui.button>
                 </form>
             </x-ui.card>
         </div>

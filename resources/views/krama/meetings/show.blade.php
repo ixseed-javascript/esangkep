@@ -1,10 +1,10 @@
-<x-layouts.app title="{{ $meeting->title }}" breadcrumb="Agenda Sangkep / Detail">
+<x-layouts.app :title="$meeting->title" breadcrumb="Agenda Sangkep / Detail">
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
             <x-ui.badge :status="$meeting->status" />
             <span class="text-xs text-muted">{{ $meeting->typeLabel() }}</span>
         </div>
-        <x-ui.button href="{{ route('krama.meetings.index') }}" variant="secondary" size="sm">&larr; Kembali</x-ui.button>
+        <x-ui.button href="{{ route('krama.meetings.index') }}" variant="secondary" size="sm" icon="arrow-left">Kembali</x-ui.button>
     </div>
 
     <div class="grid lg:grid-cols-3 gap-6">

@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ $actionItem->title }}" breadcrumb="Tindak Lanjut / Detail">
+<x-layouts.app :title="$actionItem->title" breadcrumb="Tindak Lanjut / Detail">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
             <x-ui.badge :status="$actionItem->status" />
@@ -6,7 +6,7 @@
                 <x-ui.badge status="overdue" />
             @endif
         </div>
-        <x-ui.button href="{{ route('admin.follow-ups.index') }}" variant="secondary" size="sm">&larr; Kembali ke Daftar</x-ui.button>
+        <x-ui.button href="{{ route('admin.follow-ups.index') }}" variant="secondary" size="sm" icon="arrow-left">Kembali ke Daftar</x-ui.button>
     </div>
 
     <div class="grid lg:grid-cols-3 gap-6">

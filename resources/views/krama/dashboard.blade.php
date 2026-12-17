@@ -3,7 +3,7 @@
         <div>
             <p class="text-sm text-muted">Selamat datang, <strong class="text-ink">{{ auth()->user()->name }}</strong>. Pantau agenda sangkep, keputusan bersama, dan tindak lanjut Banjar.</p>
         </div>
-        <x-ui.button href="{{ route('krama.aspirations.create') }}">+ Ajukan Aspirasi</x-ui.button>
+        <x-ui.button href="{{ route('krama.aspirations.create') }}" icon="plus">Ajukan Aspirasi</x-ui.button>
     </div>
 
     {{-- Summary Cards --}}
@@ -39,7 +39,7 @@
 
             @if($myAspirations->isEmpty())
                 <x-ui.empty-state title="Belum ada aspirasi" description="Sampaikan usulan atau masukan Anda untuk kemajuan Banjar.">
-                    <x-ui.button href="{{ route('krama.aspirations.create') }}" size="sm">+ Ajukan Aspirasi</x-ui.button>
+                    <x-ui.button href="{{ route('krama.aspirations.create') }}" size="sm" icon="plus">Ajukan Aspirasi</x-ui.button>
                 </x-ui.empty-state>
             @else
                 <div class="space-y-3">
