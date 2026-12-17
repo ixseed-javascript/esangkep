@@ -207,12 +207,41 @@ class ESangkepTest extends TestCase
 
     public function test_admin_reports_and_csv_export_work(): void
     {
-        $this->actingAs($this->admin)
-            ->get(route('admin.reports.index'))
-            ->assertOk();
+        $inRange = Aspiration::create([
+            'user_id' => $this->krama->id,
+            'category_id' => $this->category->id,
+            'title' => 'Aspirasi Dalam Rentang',
+            'description' => 'Deskripsi',
+            'visibility' => Aspiration::VISIBILITY_PUBLIC,
+            'status' => Aspiration::STATUS_SUBMITTED,
+            'created_at' => '2026-01-15 10:00:00',
+        ]);
+
+        $outOfRange = Aspiration::create([
+            'user_id' => $this->krama->id,
+            'category_id' => $this->category->id,
+            'title' => 'Aspirasi Luar Rentang',
+            'description' => 'Deskripsi',
+            'visibility' => Aspiration::VISIBILITY_PUBLIC,
+            'status' => Aspiration::STATUS_SUBMITTED,
+            'created_at' => '2026-02-15 10:00:00',
+        ]);
 
         $this->actingAs($this->admin)
-            ->get(route('admin.reports.export', ['type' => 'aspirations']))
+            ->get(route('admin.reports.index', ['from' => '2026-01-01', 'to' => '2026-01-31']))
             ->assertOk();
+
+        $response = $this->actingAs($this->admin)
+            ->get(route('admin.reports.export', [
+                'type' => 'aspirations',
+                'from' => '2026-01-01',
+                'to' => '2026-01-31',
+            ]))
+            ->assertOk();
+
+        $content = $response->streamedContent();
+        $this->assertStringContainsString('ID;Judul;Pengusul;Kategori;Status;"Tanggal Pengajuan"', $content);
+        $this->assertStringContainsString($inRange->title, $content);
+        $this->assertStringNotContainsString($outOfRange->title, $content);
     }
 }

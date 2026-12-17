@@ -1,10 +1,14 @@
+@php
+    $exportParams = array_filter(['from' => $from, 'to' => $to]);
+@endphp
+
 <x-layouts.app title="Laporan & Statistik" breadcrumb="Pengurus Banjar / Laporan">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <p class="text-sm text-muted">Rekapitulasi data aspirasi, pelaksanaan sangkep, keputusan, dan progres tindak lanjut.</p>
         <div class="flex flex-wrap gap-2">
-            <x-ui.button href="{{ route('admin.reports.export', ['type' => 'aspirations']) }}" variant="secondary" size="sm">Unduh CSV Aspirasi</x-ui.button>
-            <x-ui.button href="{{ route('admin.reports.export', ['type' => 'meetings']) }}" variant="secondary" size="sm">Unduh CSV Sangkep</x-ui.button>
-            <x-ui.button href="{{ route('admin.reports.export', ['type' => 'followups']) }}" variant="primary" size="sm">Unduh CSV Tindak Lanjut</x-ui.button>
+            <x-ui.button href="{{ route('admin.reports.export', array_merge(['type' => 'aspirations'], $exportParams)) }}" variant="secondary" size="sm">Unduh CSV Aspirasi</x-ui.button>
+            <x-ui.button href="{{ route('admin.reports.export', array_merge(['type' => 'meetings'], $exportParams)) }}" variant="secondary" size="sm">Unduh CSV Sangkep</x-ui.button>
+            <x-ui.button href="{{ route('admin.reports.export', array_merge(['type' => 'followups'], $exportParams)) }}" variant="primary" size="sm">Unduh CSV Tindak Lanjut</x-ui.button>
         </div>
     </div>
 
@@ -19,6 +23,11 @@
                 @endif
             </div>
         </form>
+        @if($from || $to)
+            <p class="text-xs text-primary mt-3">
+                Filter aktif ({{ $from ?: 'awal' }} s.d. {{ $to ?: 'sekarang' }}): tombol Unduh CSV di atas akan mengekspor data sesuai rentang tanggal ini.
+            </p>
+        @endif
     </x-ui.card>
 
     <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
